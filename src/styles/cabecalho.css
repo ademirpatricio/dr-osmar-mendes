@@ -1,0 +1,49 @@
+/* Cabeçalho */
+/* isolation deixa a imagem de fundo atrás do texto, mas na frente da cor */
+.topo { position: relative; isolation: isolate; overflow: hidden; background: var(--areia-topo); }
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 8px;
+  padding-block: 18px;
+}
+.cabecalho-logo img { width: 200px; height: auto; }
+.menu { display: flex; align-items: center; gap: clamp(24px, 3.5vw, 50px); }
+.menu a:not(.botao) {
+  padding-block: 12px;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.menu a[aria-current] { color: var(--azul-medio); }
+.menu a[aria-current],
+.menu a:not(.botao):hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.menu-botao {
+  display: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 1px solid var(--ocre);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.menu-botao svg { width: 24px; height: 24px; }
+
+/* Celular e tablet */
+@media (max-width: 960px) {
+  .menu-botao { display: grid; }
+  .menu { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; gap: 0; padding-top: 16px; }
+  .menu.aberto { display: flex; }
+  .menu .botao { margin-top: 12px; }
+}
+
+/* O brandbook pede logo com 200px ou mais. Só reduz em telas muito estreitas, para caber o botão. */
+@media (max-width: 340px) {
+  .cabecalho-logo img { width: 160px; }
+}

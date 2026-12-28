@@ -1,0 +1,17 @@
+---
+// Topo do site: logo e menu.
+import logo from '../assets/logo-azul.svg?url';
+import Menu from './Menu.jsx';
+import '../styles/cabecalho.css';
+
+// Endereço da página atual, sempre com barra no final
+const paginaAtual = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header class="cabecalho container">
+  <a class="cabecalho-logo" href="/">
+    <img src={logo} alt="Osmar Mendes, neurologista infantil" width="614" height="254" />
+  </a>
+  {/* client:media manda o JavaScript do menu só para telas de até 960px */}
+  <Menu paginaAtual={paginaAtual} client:media="(max-width: 960px)" />
+</header>

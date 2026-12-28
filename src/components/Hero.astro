@@ -1,0 +1,99 @@
+---
+// Abertura da página inicial: fundo, texto, botões e foto.
+import { getImage, Image } from 'astro:assets';
+import fundoCelular from '../assets/hero-fundo-celular.png';
+import fundoComputador from '../assets/hero-fundo-computador.png';
+import retrato from '../assets/hero-osmar.png';
+import { registro, whatsapp } from '../dados/contato.js';
+
+// Versões leves do fundo, uma para cada tipo de tela
+const celular = await getImage({ src: fundoCelular, format: 'webp', quality: 88 });
+const computador = await getImage({ src: fundoComputador, format: 'webp', quality: 88 });
+---
+
+<section class="hero container">
+  {/* O navegador baixa só o fundo que combina com a tela. É decoração, por isso o alt vazio. */}
+  <picture class="hero-imagem">
+    <source media="(max-width: 880px)" srcset={celular.src} />
+    <img class="hero-fundo" src={computador.src} alt="" width="2140" height="1144" />
+  </picture>
+
+  <div class="hero-texto">
+    <h1>
+      <span class="hero-apoio">Neurologista infantil em Aracaju</span>
+      <span class="hero-titulo">Primeiro, a gente <br />entende a criança.</span>
+    </h1>
+    <p class="hero-paragrafo">
+      O Dr. Osmar Mendes é neurologista infantil e atende crianças e adolescentes. A consulta começa por uma conversa com a família. Depois da avaliação, ele explica o que viu e qual é o próximo passo.
+    </p>
+    <div class="hero-botoes">
+      <a class="botao" href={whatsapp}>Falar no WhatsApp</a>
+      <a class="botao botao-contorno" href="/atendimento/">Conhecer o atendimento</a>
+    </div>
+    <p class="hero-registro">{registro}</p>
+  </div>
+
+  {/* O Astro gera a foto em vários tamanhos, e cada tela baixa só o que precisa. */}
+  <Image
+    class="hero-foto"
+    src={retrato}
+    alt="Dr. Osmar Mendes, neurologista infantil em Aracaju"
+    widths={[440, 615, 875, 1085]}
+    quality={85}
+    sizes="(max-width: 880px) min(111vw, 475px), 43vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46.6%);
+    min-height: 650px;
+  }
+
+  /* Fundo, preso à direita para o tentáculo sempre aparecer */
+  .hero-imagem { position: absolute; inset: 0; z-index: -1; }
+  .hero-fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right bottom;
+  }
+
+  /* Texto */
+  .hero-texto { align-self: center; padding-block: 32px 24px; }
+  .hero-apoio, .hero-titulo { display: block; }
+  .hero-apoio {
+    margin-bottom: 30px;
+    color: var(--azul-medio);
+    font: 500 20px/1.3 var(--fonte-texto);
+    letter-spacing: 0.05em;
+  }
+  .hero-titulo { font-size: clamp(38px, 4.45vw, 64px); line-height: 1.125; letter-spacing: 0; white-space: nowrap; }
+  .hero-paragrafo { max-width: 608px; margin-top: 30px; font-size: 20px; font-weight: 300; line-height: 1.3; letter-spacing: 0.02em; }
+  .hero-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .hero-registro { margin-top: 30px; font-size: 14px; font-weight: 400; line-height: 1.35; letter-spacing: 0.02em; }
+
+  .hero-foto { align-self: end; justify-self: start; width: 100%; max-width: 615px; height: auto; }
+
+  /* Telas largas: a foto se afasta da borda direita */
+  @media (min-width: 1280px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 46.6%) 5%; }
+  }
+
+  /* Celular e tablet: tudo em uma coluna, com a foto embaixo */
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-fundo { left: auto; right: -10.7vw; width: 173vw; height: max(307vw, 100%); max-width: none; object-position: right top; }
+    .hero-texto { padding-block: 32px 8px; }
+    .hero-titulo { font-size: clamp(26px, 8.15vw, 48px); line-height: 1; }
+    .hero-foto { width: min(111vw, 475px); max-width: none; justify-self: center; }
+  }
+  @media (max-width: 480px) {
+    .hero-botoes { flex-direction: column; }
+  }
+</style>

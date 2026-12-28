@@ -1,10 +1,11 @@
 ---
+import Hero from '../components/Hero.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-  titulo="Neuropediatra em Aracaju, Dr. Osmar Mendes"
-  descricao="O Dr. Osmar Mendes é neuropediatra e atende crianças e adolescentes em Aracaju. Veja quando procurar e fale com a equipe pelo WhatsApp."
+  titulo="Neurologista infantil em Aracaju, Dr. Osmar Mendes"
+  descricao="O Dr. Osmar Mendes é neurologista infantil e atende crianças e adolescentes em Aracaju. Veja quando procurar e fale com a equipe pelo WhatsApp."
 >
-  <h1>Dr. Osmar Mendes</h1>
+  <Hero slot="abertura" />
 </Layout>

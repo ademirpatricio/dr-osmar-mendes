@@ -1,6 +1,7 @@
 ---
 // Estrutura comum a todas as páginas: head, fontes e estilos.
 import { Font } from 'astro:assets';
+import Cabecalho from '../components/Cabecalho.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -18,7 +19,7 @@ const { titulo, descricao } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    <!-- Rascunho: remover a linha abaixo quando o site for ao ar -->
+    {/* Rascunho: remover a linha abaixo quando o site for ao ar */}
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
@@ -26,7 +27,14 @@ const { titulo, descricao } = Astro.props;
     <Font cssVariable="--fonte-red-hat" preload />
   </head>
   <body>
-    <!-- O conteúdo de cada página entra aqui -->
-    <slot />
+    <div class="topo">
+      <Cabecalho />
+      {/* A abertura da página entra aqui */}
+      <slot name="abertura" />
+    </div>
+    <main>
+      {/* O resto do conteúdo entra aqui */}
+      <slot />
+    </main>
   </body>
 </html>
