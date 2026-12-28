@@ -1,0 +1,3 @@
+# Endereço temporário: pede aos buscadores para não listar nada, nem as imagens
+https://:projeto.:conta.workers.dev/*
+  X-Robots-Tag: noindex
