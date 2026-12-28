@@ -3,6 +3,9 @@
   "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
   "name": "dr-osmar-mendes",
   "compatibility_date": "2026-12-28",
+  // Mantém o endereço temporário ligado e os endereços extras de cada versão desligados
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist"
   }
