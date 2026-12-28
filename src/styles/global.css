@@ -61,9 +61,6 @@ h3 { font-size: 24px; line-height: 1.2; }
 .intro h2 { margin-block: 16px 20px; }
 .intro p:last-child { color: var(--texto-suave); text-wrap: balance; }
 
-/* Dado que o Dr. Osmar ainda precisa confirmar. Remover antes de publicar. */
-.pendente { border-bottom: 2px dotted var(--ocre); }
-
 /* Botões */
 .botao {
   display: inline-flex;
