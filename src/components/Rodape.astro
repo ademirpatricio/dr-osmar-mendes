@@ -1,0 +1,57 @@
+---
+// Rodapé, igual em todas as páginas.
+import logo from '../assets/logo-claro.svg?url';
+import { endereco, instagram, whatsapp } from '../dados/contato.js';
+import { paginas } from '../dados/paginas.js';
+import { IconeInstagram, IconeWhatsapp } from './IconesRedes.jsx';
+
+const links = [
+  { nome: 'WhatsApp', endereco: whatsapp, Icone: IconeWhatsapp },
+  { nome: 'Instagram', endereco: instagram, Icone: IconeInstagram },
+  { nome: 'Política de Privacidade', endereco: paginas.privacidade },
+  { nome: 'Preferências de cookies', endereco: paginas.cookies },
+];
+---
+
+<footer class="rodape">
+  <div class="container rodape-colunas">
+    <img class="rodape-logo" src={logo} alt="Osmar Mendes, neurologista infantil" width="614" height="254" loading="lazy" />
+
+    <div class="rodape-dados">
+      {/* Antes de publicar: conferir o RQE 6244 na busca de médicos do CFM */}
+      <p>
+        Dr.&nbsp;Osmar Mendes, médico. CRM-SE&nbsp;6144.<br />
+        Pediatria, RQE&nbsp;5937. Neurologia Pediátrica, RQE&nbsp;6244.
+      </p>
+      <p>{endereco}</p>
+      <p>O conteúdo deste site é informativo e não substitui a consulta médica.</p>
+    </div>
+
+    <ul class="rodape-links">
+      {links.map((link) => (
+        <li>
+          {link.Icone && <link.Icone />}
+          {/* Links de fora do site abrem em nova aba */}
+          {link.endereco ? <a href={link.endereco} target={link.Icone && '_blank'} rel={link.Icone && 'noopener'}>{link.nome}</a> : link.nome}
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  /* Sobra espaço embaixo para o botão flutuante */
+  .rodape { padding-block: 64px 104px; background: var(--azul-escuro); color: var(--areia); font-size: 16px; }
+  .rodape-colunas { display: grid; grid-template-columns: 220px minmax(0, 460px) auto; justify-content: space-between; gap: 40px; }
+  .rodape-logo { width: 220px; height: auto; }
+  .rodape-dados { display: grid; gap: 16px; }
+  .rodape-links { display: grid; align-content: start; gap: 16px; }
+  .rodape-links li { display: flex; align-items: center; gap: 10px; }
+  .rodape-links a { color: inherit; text-decoration-color: var(--azul-claro); text-underline-offset: 6px; }
+  .rodape-links a:hover { text-decoration-color: currentColor; }
+
+  @media (max-width: 880px) {
+    .rodape { padding-block: 48px 72px; }
+    .rodape-colunas { grid-template-columns: minmax(0, 460px); justify-content: start; }
+  }
+</style>

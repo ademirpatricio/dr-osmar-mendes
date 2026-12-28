@@ -1,0 +1,58 @@
+---
+// Botão flutuante do WhatsApp, em todas as páginas. Mesmo visual e brilho do portfólio do Ademir.
+import { whatsapp } from '../dados/contato.js';
+---
+
+<a class="flutuante" href={whatsapp} target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor" aria-hidden="true">
+    <path d="M380.9 97.1C339 55.1 283.2 32 224.8 32 103.3 32 4.1 131.2 4.1 252.7c0 44.5 11.6 87.9 33.6 126.1L0 480l104.3-37.3c36.6 20 77.8 30.6 120.5 30.6h.1c121.5 0 220.7-99.2 220.7-220.7 0-58.4-23.1-114.2-64.7-156.2z" />
+  </svg>
+</a>
+
+<style>
+  .flutuante {
+    /* Verde do WhatsApp, fora da paleta de propósito */
+    --verde: 37 211 102;
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgb(var(--verde));
+    box-shadow: 0 12px 30px rgb(var(--verde) / 0.35), 0 6px 12px rgb(0 0 0 / 0.15);
+    color: #fff;
+    transition: transform 0.25s, background-color 0.25s;
+  }
+  .flutuante:hover { background: #1ebe5d; transform: translateY(-4px) scale(1.05); }
+  .flutuante:active { transform: scale(0.96); }
+  .flutuante:focus-visible { outline-color: var(--azul-escuro); }
+
+  /* Uma onda verde sai do botão e some, a cada 3 segundos.
+     Só muda tamanho e transparência, o tipo de animação mais leve para o aparelho. */
+  .flutuante::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: inherit;
+    animation: brilho 3s infinite;
+  }
+  @keyframes brilho {
+    0% { opacity: 0.6; transform: scale(1); }
+    70%, 100% { opacity: 0; transform: scale(1.7); }
+  }
+
+  @media (max-width: 880px) {
+    .flutuante { right: 20px; bottom: 20px; width: 58px; height: 58px; }
+  }
+  /* Quem pediu menos movimento no aparelho vê o botão parado */
+  @media (prefers-reduced-motion: reduce) {
+    .flutuante { transition: none; }
+    .flutuante::before { content: none; }
+  }
+</style>

@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { whatsapp } from '../dados/contato.js';
+import { paginas } from '../dados/paginas.js';
+import { IconeWhatsapp } from './IconesRedes.jsx';
 
-const paginas = [
-  { nome: 'Início', endereco: '/' },
-  { nome: 'Sobre', endereco: '/sobre/' },
-  { nome: 'Atendimento', endereco: '/atendimento/' },
-  { nome: 'Contato', endereco: '/contato/' },
+const itens = [
+  { nome: 'Início', endereco: paginas.inicio },
+  { nome: 'Sobre', endereco: paginas.sobre },
+  { nome: 'Atendimento', endereco: paginas.atendimento },
+  { nome: 'Contato', endereco: paginas.contato },
 ];
 
 export default function Menu({ paginaAtual }) {
@@ -29,16 +31,18 @@ export default function Menu({ paginaAtual }) {
       </button>
 
       <nav className={aberto ? 'menu aberto' : 'menu'} id="menu" aria-label="Menu principal">
-        {paginas.map((pagina) => (
+        {itens.map((pagina) => (
           <a
             key={pagina.endereco}
             href={pagina.endereco}
+            onClick={() => setAberto(false)}
             aria-current={pagina.endereco === paginaAtual ? 'page' : undefined}
           >
             {pagina.nome}
           </a>
         ))}
-        <a className="botao" href={whatsapp}>
+        <a className="botao" href={whatsapp} target="_blank" rel="noopener">
+          <IconeWhatsapp />
           Falar no WhatsApp
         </a>
       </nav>

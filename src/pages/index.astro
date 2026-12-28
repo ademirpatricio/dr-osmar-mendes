@@ -1,5 +1,10 @@
 ---
+import ChamadaFinal from '../components/ChamadaFinal.astro';
 import Hero from '../components/Hero.astro';
+import Instagram from '../components/Instagram.astro';
+import OQueAcompanha from '../components/OQueAcompanha.astro';
+import QuemAtende from '../components/QuemAtende.astro';
+import QuandoProcurar from '../components/QuandoProcurar.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -8,4 +13,9 @@ import Layout from '../layouts/Layout.astro';
   descricao="O Dr. Osmar Mendes é neurologista infantil e atende crianças e adolescentes em Aracaju. Veja quando procurar e fale com a equipe pelo WhatsApp."
 >
   <Hero slot="abertura" />
+  <QuandoProcurar />
+  <OQueAcompanha />
+  <QuemAtende />
+  <Instagram />
+  <ChamadaFinal />
 </Layout>

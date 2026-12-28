@@ -1,0 +1,100 @@
+---
+// Bloco 2 da página inicial: sinais que merecem uma avaliação.
+// Para mudar um card, edite a lista. O desenho se repete sozinho.
+import { Image } from 'astro:assets';
+import aprendizagem from '../assets/sinal-aprendizagem.jpg';
+import desenvolvimento from '../assets/sinal-desenvolvimento.jpg';
+import episodios from '../assets/sinal-episodios.jpg';
+
+const sinais = [
+  {
+    imagem: desenvolvimento,
+    alt: 'Bebê em pé, apoiado no sofá, com um bloco de madeira na mão. A mãe observa ao lado.',
+    titulo: 'Desenvolvimento',
+    texto: 'Demora para sentar, andar ou falar. Perda de algo que a criança já sabia fazer.',
+  },
+  {
+    imagem: episodios,
+    alt: 'Menino deitado no sofá, coberto por uma manta, com a mãe ao lado.',
+    titulo: 'Episódios que preocupam',
+    texto: 'Convulsões, desmaios ou movimentos que ela não controla. Dor de cabeça que se repete.',
+  },
+  {
+    imagem: aprendizagem,
+    alt: 'Menino de óculos resolve um labirinto no papel, com a mãe por perto.',
+    titulo: 'Rotina e aprendizagem',
+    texto: 'Dificuldade constante de atenção, aprendizagem ou convivência. Fraqueza, quedas frequentes ou dificuldade de coordenação.',
+  },
+];
+---
+
+<section class="sinais secao">
+  <div class="container">
+    <div class="intro" data-entrada>
+      <p class="apoio">Um olhar cuidadoso</p>
+      <h2>Quando procurar um neurologista infantil?</h2>
+      <p>Cada criança se desenvolve no seu ritmo, e nem toda diferença é uma doença. Mas vale marcar uma avaliação quando aparece algum destes sinais:</p>
+    </div>
+
+    <ul class="sinais-cards" data-entrada="itens">
+      {sinais.map((sinal, posicao) => (
+        <li>
+          <Image src={sinal.imagem} alt={sinal.alt} widths={[400, 640, 860, 1280]} quality={70} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 880px) 40vw, 430px" />
+          <span class="sinais-numero" aria-hidden="true">0{posicao + 1}</span>
+          <h3>{sinal.titulo}</h3>
+          <p>{sinal.texto}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="sinais-aviso" data-entrada>Um sinal sozinho não fecha diagnóstico. Se você ficou em dúvida, converse com um médico.</p>
+  </div>
+</section>
+
+<style>
+  .sinais { background: var(--branco); }
+
+  .sinais-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; margin-top: 48px; }
+  .sinais-cards li {
+    --cor: var(--azul-claro);
+    /* subgrid alinha imagem, número, título e texto entre os três cards */
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    padding: 4px 0 36px; /* 4px é a altura da linha colorida, acima da imagem */
+    overflow: hidden;
+    border-radius: 8px;
+    /* A linha colorida faz parte do fundo, para acompanhar os cantos arredondados */
+    background: linear-gradient(var(--cor) 0 0) top / 100% 4px no-repeat, var(--fundo);
+  }
+  .sinais-cards li:nth-child(2) { --cor: var(--ocre); }
+  .sinais-cards li:nth-child(3) { --cor: var(--azul-escuro); }
+  .sinais-cards img { width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 28px; object-fit: cover; }
+  .sinais-cards li > :not(img) { margin-inline: 28px; }
+  .sinais-numero { color: var(--ocre); font-family: var(--fonte-titulo); font-size: 22px; line-height: 1.2; }
+  .sinais-cards h3 { margin-block: 18px 10px; }
+  .sinais-cards p { color: var(--texto-suave); font-size: 17px; line-height: 1.5; }
+
+  .sinais-aviso { margin-top: 32px; font-size: 17px; font-weight: 500; text-align: center; text-wrap: balance; }
+
+  /* Tablet: um card embaixo do outro, com a imagem à esquerda */
+  @media (max-width: 880px) {
+    .sinais-cards { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 36px; }
+    .sinais-cards li {
+      grid-row: auto;
+      grid-template: auto auto 1fr / 40% minmax(0, 1fr);
+      padding-bottom: 0;
+    }
+    .sinais-cards img { grid-row: 1 / 4; height: 100%; margin: 0; }
+    .sinais-numero { margin-top: 24px; }
+    .sinais-cards p { margin-bottom: 24px; }
+    .sinais-cards li + li { margin-top: 16px; }
+    .sinais-cards h3 { margin-block: 12px 8px; }
+  }
+  /* Celular: a imagem volta para cima do texto */
+  @media (max-width: 600px) {
+    .sinais-cards li { grid-template: none / minmax(0, 1fr); }
+    .sinais-cards img { grid-row: auto; height: auto; }
+    .sinais-cards li > :not(img) { margin-inline: 24px; }
+  }
+</style>

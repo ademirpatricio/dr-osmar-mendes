@@ -1,3 +1,8 @@
 # Endereço temporário: pede aos buscadores para não listar nada, nem as imagens
 https://:projeto.:conta.workers.dev/*
   X-Robots-Tag: noindex
+
+# Imagens, fontes e scripts gerados pelo Astro: quem volta ao site não baixa de novo.
+# É seguro porque o nome do arquivo muda quando o conteúdo muda.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,87 @@
+---
+// Bloco 3 da página inicial: os temas que o Dr. Osmar acompanha.
+// Para mudar um tema, edite a lista. O número segue a ordem dela.
+// Ícones do Lucide (lucide.dev). Para trocar um, salve o SVG em assets/icones e mude o import.
+import Broto from '../assets/icones/sprout.svg';
+import Livro from '../assets/icones/book-open.svg';
+import Ondas from '../assets/icones/activity.svg';
+import Passos from '../assets/icones/footprints.svg';
+import Lampada from '../assets/icones/lightbulb.svg';
+import Apoio from '../assets/icones/heart-handshake.svg';
+import { paginas } from '../dados/paginas.js';
+
+const temas = [
+  { Icone: Broto, nome: 'Desenvolvimento e comportamento', texto: 'Como a criança fala, interage, se comporta e ganha autonomia.' },
+  { Icone: Livro, nome: 'Atenção e aprendizagem', texto: 'Dificuldades na escola e na rotina, incluindo a investigação de TDAH.' },
+  { Icone: Ondas, nome: 'Epilepsia e crises', texto: 'Diagnóstico, tratamento e orientação sobre como agir em uma crise.' },
+  { Icone: Passos, nome: 'Movimento e coordenação', texto: 'Fraqueza, quedas e outras dificuldades motoras.' },
+  { Icone: Lampada, nome: 'Altas habilidades', texto: 'Do que a criança precisa e quais apoios podem ajudar.' },
+  { Icone: Apoio, nome: 'Casos complexos', texto: 'Quadros graves, raros ou de difícil controle, com acompanhamento de perto.' },
+];
+---
+
+<section class="temas secao" id="atendimento">
+  {/* Anel do Hero, agora no canto direito. É decoração. */}
+  <svg class="temas-anel" viewBox="0 0 223 223" aria-hidden="true">
+    <circle cx="223" cy="223" r="186" stroke-width="74" />
+  </svg>
+
+  <div class="container">
+    <div class="intro" data-entrada>
+      <p class="apoio">Cuidado atento a cada história</p>
+      <h2>O que o Dr.&nbsp;Osmar acompanha</h2>
+      <p>Temas que podem ser conversados em consulta, sempre considerando a história e as necessidades de cada criança.</p>
+    </div>
+
+    <ul class="temas-lista" data-entrada="itens">
+      {temas.map((tema, posicao) => (
+        <li>
+          <tema.Icone class="temas-icone" width={36} height={36} stroke-width={1.5} aria-hidden="true" />
+          <h3>0{posicao + 1}.&nbsp;{tema.nome}</h3>
+          <p>{tema.texto}</p>
+        </li>
+      ))}
+    </ul>
+
+    <a class="botao botao-claro" data-entrada href={paginas.consulta}>Ver como é a consulta</a>
+  </div>
+</section>
+
+<style>
+  .temas {
+    /* Neste bloco escuro, os textos de apoio usam tons claros */
+    --azul-medio: var(--azul-claro);
+    --texto-suave: rgb(227 222 212 / 0.82);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--azul-escuro);
+    color: var(--areia);
+  }
+  .temas-anel { position: absolute; right: 0; bottom: 0; z-index: -1; width: 223px; fill: none; stroke: rgb(135 156 173 / 0.14); }
+
+  .temas-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; margin-block: 64px; }
+  .temas-lista li {
+    /* subgrid alinha ícone, nome e texto entre os temas da mesma linha */
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .temas-icone { color: var(--ocre); }
+  .temas-lista h3 { margin-block: 20px 10px; font-size: 21px; letter-spacing: -0.01em; }
+  .temas-lista p { max-width: 360px; color: var(--texto-suave); font-size: 17px; line-height: 1.5; }
+  .botao { display: flex; width: fit-content; margin-inline: auto; }
+
+  @media (max-width: 960px) {
+    .temas-anel { width: 130px; }
+  }
+  @media (max-width: 880px) {
+    .temas-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; margin-block: 48px; }
+  }
+  /* Celular: uma coluna */
+  @media (max-width: 600px) {
+    .temas-lista { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+    .temas-lista h3 { margin-block: 14px 6px; }
+  }
+</style>

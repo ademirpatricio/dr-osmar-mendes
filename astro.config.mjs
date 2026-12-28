@@ -1,10 +1,13 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, fontProviders, svgoOptimizer } from 'astro/config';
 
 import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  // Endereço do site, usado na imagem de compartilhamento. Trocar ao migrar para o domínio final.
+  site: 'https://dr-osmar-mendes.malabares.workers.dev',
+
   // As fontes ficam no projeto e são servidas pelo próprio site, sem chamar o Google
   fonts: [
     {
@@ -30,6 +33,10 @@ export default defineConfig({
       },
     },
   ],
+
+  // Performance: o CSS vai junto com a página, e os ícones perdem dados que não aparecem na tela
+  build: { inlineStylesheets: 'always' },
+  experimental: { svgOptimizer: svgoOptimizer() },
 
   integrations: [react()],
 });

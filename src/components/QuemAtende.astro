@@ -1,0 +1,54 @@
+---
+// Bloco 4 da página inicial: apresentação curta do Dr. Osmar.
+import { Image } from 'astro:assets';
+import foto from '../assets/osmar-martelo.jpg';
+import Polvo from '../assets/polvo-claro.svg';
+import { paginas } from '../dados/paginas.js';
+---
+
+<section class="quem secao" id="sobre">
+  <div class="container quem-colunas">
+    <Image
+      class="quem-foto"
+      data-entrada
+      src={foto}
+      alt="Dr. Osmar Mendes sorri e mostra um martelo de reflexos."
+      widths={[400, 640, 960, 1280]}
+      sizes="(max-width: 880px) min(100vw - 40px, 520px), (max-width: 1440px) 42vw, 560px"
+    />
+
+    <div class="quem-texto" data-entrada>
+      <Polvo class="quem-polvo" width={72} height={63} aria-hidden="true" />
+      <p class="apoio">Conheça o Dr.&nbsp;Osmar</p>
+      <h2>Quem vai atender seu filho ou sua filha</h2>
+      <p>A formação do Dr.&nbsp;Osmar passa por Goiás, Aracaju e Recife. Em Aracaju, ele atende em neurologia infantil.</p>
+      <p>Na consulta, ele também quer saber da rotina da casa e da escola.</p>
+      <a class="botao botao-contorno" href={paginas.perfil}>Conhecer o Dr.&nbsp;Osmar</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quem { background: var(--fundo); }
+  .quem-colunas {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    align-items: center;
+    gap: clamp(40px, 6.9vw, 100px);
+  }
+  .quem-foto { width: 100%; max-width: 560px; height: auto; border-radius: 8px; }
+
+  .quem-texto { max-width: 600px; }
+  /* O arquivo do polvo é claro. Aqui ele ganha o azul da marca. */
+  .quem-polvo { margin-bottom: 20px; }
+  .quem-polvo :global(path) { fill: var(--azul-medio); }
+  .quem-texto h2 { margin-block: 16px 24px; }
+  .quem-texto p:not(.apoio) { color: var(--texto-suave); }
+  .quem-texto p + p { margin-top: 16px; }
+  .botao { margin-top: 32px; }
+
+  /* Celular: a foto fica acima do texto */
+  @media (max-width: 880px) {
+    .quem-colunas { grid-template-columns: minmax(0, 520px); justify-content: center; }
+  }
+</style>

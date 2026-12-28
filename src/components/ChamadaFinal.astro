@@ -1,0 +1,45 @@
+---
+// Fechamento das páginas: convite para marcar consulta.
+import { Image } from 'astro:assets';
+import textura from '../assets/textura-ventosas.jpg';
+import { whatsapp } from '../dados/contato.js';
+import { IconeWhatsapp } from './IconesRedes.jsx';
+---
+
+<section class="chamada" id="contato">
+  <div class="container">
+    <div class="chamada-texto" data-entrada>
+      <h2>Quer marcar uma consulta?</h2>
+      <p>A equipe responde pelo WhatsApp e informa os horários.</p>
+      <a class="botao" href={whatsapp} target="_blank" rel="noopener">
+        <IconeWhatsapp />
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+  {/* As ventosas do polvo, textura do brandbook. É decoração, por isso o alt vazio. */}
+  <Image class="chamada-textura" src={textura} alt="" widths={[640, 960, 1440, 1920]} sizes="100vw" />
+</section>
+
+<style>
+  /* A textura cobre o bloco inteiro, atrás do texto */
+  .chamada { position: relative; isolation: isolate; background: var(--ocre); }
+  .chamada .container { display: flex; align-items: center; min-height: 420px; padding-block: var(--respiro); }
+  .chamada-texto { width: 56%; }
+  .chamada p { margin-block: 20px 28px; font-weight: 500; }
+  .chamada-textura { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+  /* Véu suave que acalma os anéis atrás do texto e some para a direita */
+  .chamada::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to right, rgb(200 176 148 / 0.7) 30%, rgb(200 176 148 / 0) 70%);
+  }
+
+  @media (max-width: 880px) {
+    .chamada .container { min-height: 0; }
+    .chamada-texto { width: 100%; }
+    .chamada::after { background: rgb(200 176 148 / 0.55); }
+  }
+</style>

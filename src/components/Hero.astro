@@ -5,10 +5,12 @@ import fundoCelular from '../assets/hero-fundo-celular.png';
 import fundoComputador from '../assets/hero-fundo-computador.png';
 import retrato from '../assets/hero-osmar.png';
 import { registro, whatsapp } from '../dados/contato.js';
+import { paginas } from '../dados/paginas.js';
+import { IconeWhatsapp } from './IconesRedes.jsx';
 
 // Versões leves do fundo, uma para cada tipo de tela
-const celular = await getImage({ src: fundoCelular, format: 'webp', quality: 88 });
-const computador = await getImage({ src: fundoComputador, format: 'webp', quality: 88 });
+const celular = await getImage({ src: fundoCelular, format: 'webp', quality: 85 });
+const computador = await getImage({ src: fundoComputador, format: 'webp', quality: 85 });
 ---
 
 <section class="hero container">
@@ -27,8 +29,11 @@ const computador = await getImage({ src: fundoComputador, format: 'webp', qualit
       O Dr. Osmar Mendes é neurologista infantil e atende crianças e adolescentes. A consulta começa por uma conversa com a família. Depois da avaliação, ele explica o que viu e qual é o próximo passo.
     </p>
     <div class="hero-botoes">
-      <a class="botao" href={whatsapp}>Falar no WhatsApp</a>
-      <a class="botao botao-contorno" href="/atendimento/">Conhecer o atendimento</a>
+      <a class="botao" href={whatsapp} target="_blank" rel="noopener">
+        <IconeWhatsapp />
+        Falar no WhatsApp
+      </a>
+      <a class="botao botao-contorno" href={paginas.atendimento}>Conhecer o atendimento</a>
     </div>
     <p class="hero-registro">{registro}</p>
   </div>
@@ -39,7 +44,7 @@ const computador = await getImage({ src: fundoComputador, format: 'webp', qualit
     src={retrato}
     alt="Dr. Osmar Mendes, neurologista infantil em Aracaju"
     widths={[440, 615, 875, 1085]}
-    quality={85}
+    quality={75}
     sizes="(max-width: 880px) min(111vw, 475px), 43vw"
     loading="eager"
     fetchpriority="high"

@@ -1,0 +1,158 @@
+---
+// Bloco 5 da página inicial: carrossel com posts do Instagram.
+// Os 6 últimos posts, na ordem do perfil em 28/12/2026. Imagens provisórias, recortadas de capturas.
+// Para trocar um post, salve a imagem em assets e edite a lista.
+import { Image } from 'astro:assets';
+import quandoProcurar from '../assets/post-1-provisorio.jpg';
+import primeiraConsulta from '../assets/post-2-provisorio.jpg';
+import sudep from '../assets/post-3-provisorio.jpg';
+import duchenne from '../assets/post-duchenne-provisorio.jpg';
+import mec from '../assets/post-mec-provisorio.jpg';
+import natal from '../assets/post-natal-provisorio.jpg';
+import Anterior from '../assets/icones/arrow-left.svg';
+import Proximo from '../assets/icones/arrow-right.svg';
+import { instagram } from '../dados/contato.js';
+
+const posts = [
+  { imagem: quandoProcurar, titulo: 'Seu filho precisa de neuropediatra?', link: 'https://www.instagram.com/p/DVwix41gcen/' },
+  { imagem: primeiraConsulta, titulo: 'Primeira consulta: o que levar?', link: 'https://www.instagram.com/p/DVzDlZpDwT1/' },
+  { imagem: natal, titulo: 'Feliz Natal', link: 'https://www.instagram.com/p/DhWsYunM46p/' },
+  { imagem: mec, titulo: 'MEC lança os Cadernos Equidade: o que os pais precisam saber?', link: 'https://www.instagram.com/p/DhOc2Wull1f/' },
+  { imagem: sudep, titulo: 'O que toda família de uma criança com epilepsia precisa saber sobre a SUDEP', link: 'https://www.instagram.com/p/Dg-45F0D1nX/' },
+  { imagem: duchenne, titulo: 'Seu filho tem dificuldade para correr, pular ou levantar do chão?', link: 'https://www.instagram.com/p/DgvbDaKGhYl/' },
+];
+---
+
+<section class="insta secao" id="instagram">
+  <div class="container">
+    <div class="insta-painel">
+      <div class="insta-texto" data-entrada>
+        <p class="apoio">Conteúdo para famílias</p>
+        <h2>Neurologia infantil explicada no Instagram</h2>
+        <p>O Dr.&nbsp;Osmar fala de TDAH, epilepsia, primeira consulta e outras dúvidas das famílias.</p>
+        <a class="botao" href={instagram} target="_blank" rel="noopener">Seguir @drosmarmendes</a>
+      </div>
+
+      <div class="insta-carrossel" data-entrada>
+        <ul class="insta-posts">
+          {posts.map((post) => (
+            <li>
+              <a href={post.link} target="_blank" rel="noopener">
+                <Image
+                  src={post.imagem}
+                  alt={`Post no Instagram: ${post.titulo} Abre em nova aba.`}
+                  widths={[280, 420, 552]}
+                  sizes="(max-width: 600px) 220px, (max-width: 1100px) 320px, 280px"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+        {/* As setas só aparecem quando há posts fora da tela */}
+        <div class="insta-setas" hidden>
+          <button type="button" data-passo="-1" aria-label="Posts anteriores"><Anterior aria-hidden="true" /></button>
+          <button type="button" data-passo="1" aria-label="Próximos posts"><Proximo aria-hidden="true" /></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // As setas movem o carrossel um post por vez. No celular, basta deslizar.
+  const lista = document.querySelector('.insta-posts');
+  const setas = document.querySelector('.insta-setas');
+  const botoes = setas.querySelectorAll('button');
+
+  function atualizar() {
+    const fim = lista.scrollWidth - lista.clientWidth;
+    setas.hidden = fim < 2;
+    botoes[0].setAttribute('aria-disabled', lista.scrollLeft < 2);
+    botoes[1].setAttribute('aria-disabled', lista.scrollLeft > fim - 2);
+  }
+
+  botoes.forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const [primeiro, segundo] = lista.children;
+      const passo = segundo.offsetLeft - primeiro.offsetLeft;
+      lista.scrollBy({ left: passo * Number(botao.dataset.passo) });
+    });
+  });
+
+  lista.addEventListener('scroll', atualizar, { passive: true });
+  new ResizeObserver(atualizar).observe(lista);
+</script>
+
+<style>
+  .insta { background: var(--branco); }
+  .insta-painel {
+    --borda: clamp(24px, 4.17vw, 60px);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(32px, 4.4vw, 64px);
+    padding: var(--borda);
+    border-radius: 8px;
+    background: #e8edef;
+  }
+  .insta-texto h2 { margin-block: 16px 20px; font-size: clamp(28px, 2.8vw, 40px); }
+  .insta-texto p:not(.apoio) { color: var(--texto-suave); }
+  .botao { margin-top: 28px; }
+
+  /* A linha de posts vai até a borda do painel. O post cortado mostra que há mais. */
+  .insta-carrossel { min-width: 0; margin-right: calc(var(--borda) * -1); }
+  .insta-posts {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 280px;
+    justify-content: start;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px var(--borda) 4px 4px;
+    scroll-padding-inline: 4px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .insta-posts li { scroll-snap-align: start; }
+  .insta-posts a { display: block; overflow: hidden; border-radius: 8px; }
+  .insta-posts img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.3s; }
+  .insta-posts a:hover img { transform: scale(1.03); }
+
+  .insta-setas { display: flex; gap: 12px; margin: 20px 0 0 4px; }
+  .insta-setas[hidden] { display: none; }
+  .insta-setas button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1.5px solid var(--azul-escuro);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--azul-escuro);
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .insta-setas button:hover { background: var(--azul-escuro); color: var(--areia); }
+  .insta-setas button[aria-disabled='true'] { background: transparent; color: var(--azul-escuro); opacity: 0.35; cursor: default; }
+
+  @media (max-width: 1100px) {
+    .insta-painel { grid-template-columns: minmax(0, 1fr); }
+    .insta-texto { max-width: 620px; }
+    .insta-carrossel { margin-left: calc(var(--borda) * -1); }
+    .insta-posts { grid-auto-columns: min(320px, 38%); padding-left: var(--borda); scroll-padding-inline: var(--borda); }
+    .insta-setas { margin-left: var(--borda); }
+  }
+  /* Celular: posts menores e sem setas, basta deslizar */
+  @media (max-width: 600px) {
+    .botao { padding-inline: 16px; white-space: nowrap; }
+    .insta-posts { grid-auto-columns: 220px; gap: 12px; }
+    .insta-setas { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .insta-posts { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .insta-posts img, .insta-setas button { transition: none; }
+  }
+</style>
